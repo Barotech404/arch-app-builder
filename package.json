@@ -1,0 +1,47 @@
+{
+  "name": "persian-todo-app",
+  "version": "1.0.0",
+  "description": "یک اپلیکیشن مدرن و زیبا برای مدیریت کارهای روزانه با پشتیبانی کامل از زبان فارسی",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "live-server --port=8080 --host=localhost --open=/",
+    "build": "echo 'این یک پروژه استاتیک است و نیازی به build ندارد'",
+    "deploy": "echo 'برای deploy کردن، فایل‌های HTML, CSS, JS را روی سرور آپلود کنید'"
+  },
+  "keywords": [
+    "todo",
+    "task-manager",
+    "persian",
+    "farsi",
+    "productivity",
+    "javascript",
+    "html5",
+    "css3",
+    "responsive",
+    "modern-ui"
+  ],
+  "author": "AI Assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/persian-todo-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/persian-todo-app/issues"
+  },
+  "homepage": "https://username.github.io/persian-todo-app",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}
