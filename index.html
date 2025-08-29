@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت کارهای روزانه</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-tasks"></i>
+                    مدیریت کارهای روزانه
+                </h1>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">کل کارها</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">انجام شده</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">در انتظار</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="add-task-section">
+                <div class="add-task-form">
+                    <input type="text" id="taskInput" placeholder="کار جدید را اینجا بنویسید..." maxlength="200">
+                    <select id="categorySelect">
+                        <option value="personal">شخصی</option>
+                        <option value="work">کاری</option>
+                        <option value="health">سلامتی</option>
+                        <option value="education">آموزشی</option>
+                        <option value="other">سایر</option>
+                    </select>
+                    <select id="prioritySelect">
+                        <option value="low">کم</option>
+                        <option value="medium">متوسط</option>
+                        <option value="high">زیاد</option>
+                    </select>
+                    <button id="addTaskBtn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        افزودن
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">همه</button>
+                    <button class="filter-btn" data-filter="pending">در انتظار</button>
+                    <button class="filter-btn" data-filter="completed">انجام شده</button>
+                </div>
+                <div class="category-filters">
+                    <select id="categoryFilter">
+                        <option value="all">همه دسته‌ها</option>
+                        <option value="personal">شخصی</option>
+                        <option value="work">کاری</option>
+                        <option value="health">سلامتی</option>
+                        <option value="education">آموزشی</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="جستجو در کارها...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="tasks-section">
+                <div id="tasksContainer" class="tasks-container">
+                    <!-- کارها اینجا نمایش داده می‌شوند -->
+                </div>
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>هنوز کاری اضافه نکرده‌اید!</h3>
+                    <p>اولین کار خود را در بالا اضافه کنید</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal برای ویرایش کار -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ویرایش کار</h3>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editTaskInput" placeholder="متن کار">
+                <select id="editCategorySelect">
+                    <option value="personal">شخصی</option>
+                    <option value="work">کاری</option>
+                    <option value="health">سلامتی</option>
+                    <option value="education">آموزشی</option>
+                    <option value="other">سایر</option>
+                </select>
+                <select id="editPrioritySelect">
+                    <option value="low">کم</option>
+                    <option value="medium">متوسط</option>
+                    <option value="high">زیاد</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditBtn" class="save-btn">ذخیره</button>
+                <button id="cancelEditBtn" class="cancel-btn">لغو</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
